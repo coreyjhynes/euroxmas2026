@@ -1,1 +1,223 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#153d30;color:#ffe7ad;font:20px Georgia;text-align:center}h1{font-size:clamp(36px,8vw,76px)}p{color:#fff5dd}</style><main><h1>Merry Christmas</h1><p>Travel information has been removed.</p></main></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2e24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Euro Christmas 2026</title>
+<style>
+:root{--green:#0f2e24;--green2:#1b4a3a;--red:#8b2236;--red2:#b32d45;--gold:#d9b35b;--gold2:#f3dc9a;--cream:#fbf5e6;--ink:#1e2a26;--muted:#5d6b64;--card:#fff;--line:#e8dfc8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:radial-gradient(#c9b27a33 1px,transparent 1px);background-size:22px 22px}
+a{color:var(--green2)}
+button,input{font:inherit}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* ---------- header ---------- */
+header{position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px 150px;color:var(--gold2);background:radial-gradient(ellipse at 50% 0%,#2a5b64 0%,#0f2e3a 45%,#0b2219 100%);isolation:isolate}
+header>*{position:relative;z-index:2}
+header .kicker{letter-spacing:4px;font-size:13px;text-transform:uppercase;opacity:.9}
+header h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(40px,9vw,80px);margin:6px 0 4px;letter-spacing:-2px;text-shadow:0 4px 18px #0009}
+header .dates{font-size:18px;letter-spacing:3px}
+header .count{margin-top:14px;display:inline-block;background:#0007;border:1px solid #ffffff33;border-radius:30px;padding:6px 16px;font-size:14px;backdrop-filter:blur(4px)}
+.garland{position:absolute;top:0;left:0;right:0;height:44px;z-index:3;background:radial-gradient(circle at 12px 26px,#fff7c0 0 3px,#e5b34e 4px,transparent 11px) 0 0/42px 44px,repeating-linear-gradient(145deg,#163e2d 0 8px,#38694b 9px 13px,#214d35 14px 22px);border-radius:0 0 45% 45%/0 0 100% 100%}
+.stars{position:absolute;inset:0;z-index:0;pointer-events:none}
+.village{position:absolute;bottom:-2px;left:0;width:100%;height:150px;z-index:1}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.flake{position:absolute;top:-24px;color:#fff;animation:fall linear infinite;text-shadow:0 0 8px #fff;opacity:.9}
+@keyframes fall{to{transform:translate(40px,420px) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none;display:none}}
+
+main{max-width:960px;margin:auto;padding:18px 16px 60px}
+
+/* ---------- lock ---------- */
+#lock{max-width:460px;margin:-70px auto 20px;position:relative;z-index:4;background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:26px;text-align:center;box-shadow:0 14px 40px #0f2e2433}
+#lock:before{content:'✦';display:block;font-size:36px;color:var(--gold);line-height:1}
+#lock h2{font-family:Georgia,serif;margin:6px 0 2px}
+#lock p.sub{color:var(--muted);margin:0 0 12px;font-size:14px}
+#lock input{width:100%;padding:14px;border:1px solid #c9bfa6;border-radius:12px;margin:8px 0 12px;font-size:18px;text-align:center;letter-spacing:4px}
+#lock button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:600;font-size:17px;cursor:pointer}
+#lock button:hover{background:var(--red2)}
+#error{color:var(--red);min-height:1.4em;margin:10px 0 0;font-size:14px}
+
+/* ---------- nav ---------- */
+#nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:linear-gradient(var(--cream) 85%,transparent);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:0 0 auto;border:1px solid var(--gold);background:#fff;color:var(--green);border-radius:24px;padding:8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:66px}
+#nav button b{font-size:15px}
+#nav button small{font-size:11px;color:var(--muted)}
+#nav button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#nav button.on small{color:var(--gold2)}
+#nav button.today{box-shadow:0 0 0 2px var(--red)}
+
+/* ---------- day page ---------- */
+.dayhead{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 100%);color:var(--gold2);border-radius:18px;padding:22px 22px 18px;margin:12px 0 14px;position:relative;overflow:hidden}
+.dayhead:after{content:attr(data-emoji);position:absolute;right:18px;top:10px;font-size:64px;opacity:.25}
+.dayhead .kicker{font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+.dayhead h2{font-family:Georgia,serif;margin:4px 0 8px;font-size:clamp(26px,6vw,38px);color:#fff}
+.dayhead p{margin:0;color:#fff;opacity:.92;max-width:640px}
+.wx{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:14px}
+.wx b{font-size:20px;color:var(--green)}
+.wx .hrs{display:flex;gap:10px;overflow-x:auto;width:100%;padding-top:6px;scrollbar-width:none}
+.wx .hrs div{flex:0 0 auto;text-align:center;background:var(--cream);border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.3}
+.wx small{color:var(--muted);width:100%}
+.group{margin:22px 0 8px;font-family:Georgia,serif;font-size:19px;color:var(--red);border-bottom:2px dotted var(--gold);padding-bottom:4px}
+.stop{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:14px 16px 14px 16px;margin:10px 0;box-shadow:0 4px 16px #1e2a260d}
+.stop.confirmed{border-left-color:#2e8b57}
+.stop.verify{border-left-color:#e0a030}
+.stop.optional{border-left-color:#9aa5a0}
+.stop.highlight{border-left-color:var(--red);background:linear-gradient(120deg,#fff7f7,#fff)}
+.stop .t{font-weight:700;color:var(--red);font-size:14px;letter-spacing:1px}
+.stop h3{margin:2px 0 6px;font-family:Georgia,serif;font-size:20px;color:var(--green)}
+.stop p{margin:0 0 8px}
+.tag{float:right;font-size:11px;letter-spacing:1px;text-transform:uppercase;border-radius:20px;padding:3px 9px;margin-left:8px;font-weight:700}
+.tag.confirmed{background:#e3f4ea;color:#1f6b3f}.tag.verify{background:#fdf0d5;color:#8a5a00}.tag.optional{background:#eef0ef;color:#5d6b64}.tag.highlight{background:#fde0e4;color:var(--red)}
+.look{background:#fdf8ec;border-radius:10px;padding:8px 12px;margin:6px 0 10px;font-size:14px}
+.look b{display:block;color:#8a5a00;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.look ul{margin:0;padding-left:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{text-decoration:none;border-radius:20px;padding:7px 13px;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--green2)}
+.links a.navto{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+.links a.navto:before{content:'➜ '}
+.links a.apple{padding:7px 10px}
+.tips{background:#fff;border:1px dashed var(--gold);border-radius:16px;padding:14px 18px;margin:18px 0}
+.tips h3{margin:0 0 6px;font-family:Georgia,serif;color:var(--red);font-size:18px}
+.tips ul{margin:0;padding-left:18px}
+.tips li{margin:4px 0}
+
+/* ---------- info pages ---------- */
+.pagehead{font-family:Georgia,serif;background:var(--green);color:var(--gold2);padding:18px 22px;border-radius:16px;margin:12px 0}
+.pagehead h2{margin:0;color:#fff}
+.conf{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.conf code{font-size:17px;font-weight:700;color:var(--green);letter-spacing:1px}
+.conf small{color:var(--muted);display:block}
+.conf button{border:1px solid var(--gold);background:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--green)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box h3{margin:0 0 8px;font-family:Georgia,serif;color:var(--red)}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:4px 0}
+dl{margin:0}dt{font-weight:700;color:var(--green)}dd{margin:0 0 8px;color:var(--muted)}
+#logout{display:block;margin:30px auto 0;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 18px;cursor:pointer;color:var(--muted)}
+footer{text-align:center;padding:24px;color:#45634e;font-family:Georgia,serif;font-style:italic}
+.spark{color:var(--gold)}
+@media(max-width:600px){main{padding:12px 12px 50px}.stop{padding:12px 13px}.dayhead{padding:18px}header{padding-top:50px}}
+</style>
+
+<header>
+  <div class="garland"></div>
+  <svg class="stars" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff6c8"><circle cx="100" cy="60" r="1.5"/><circle cx="230" cy="120" r="1"/><circle cx="340" cy="40" r="1.8"/><circle cx="480" cy="90" r="1.2"/><circle cx="620" cy="50" r="1.5"/><circle cx="760" cy="110" r="1"/><circle cx="880" cy="60" r="1.6"/><circle cx="1010" cy="130" r="1.2"/><circle cx="1130" cy="70" r="1.5"/><circle cx="180" cy="200" r="1"/><circle cx="560" cy="180" r="1.2"/><circle cx="950" cy="200" r="1"/><circle cx="700" cy="20" r="1"/><circle cx="420" cy="150" r="1"/></g><path d="M1040 70 l4 10 10 1 -8 7 3 10 -9 -6 -9 6 3 -10 -8 -7 10 -1z" fill="#ffe9a8"/><circle cx="1030" cy="80" r="26" fill="#fff3c4" opacity=".9"/><circle cx="1040" cy="74" r="22" fill="#0f2e3a"/></svg>
+  <svg class="village" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><g id="tree"><path d="M0 0 L14 -34 L28 0z" fill="#1f5b40"/><path d="M4 -14 L14 -46 L24 -14z" fill="#2a6d4c"/><rect x="12" y="0" width="4" height="8" fill="#4a3324"/><circle cx="14" cy="-46" r="2.5" fill="#ffe08a"/></g>
+    <g id="house"><path d="M0 20 L38 -10 L76 20" fill="#eeeee4"/><path d="M5 20 L38 -5 L71 20 V70 H5Z" fill="#7a3b3c"/><rect x="16" y="30" width="13" height="16" fill="#ffd681"/><rect x="47" y="30" width="13" height="16" fill="#ffd681"/><rect x="31" y="48" width="14" height="22" fill="#283c39"/><rect x="50" y="-14" width="7" height="16" fill="#555"/></g></defs>
+    <rect y="120" width="1200" height="30" fill="#eef0ea"/>
+    <path d="M0 125 Q300 100 600 125 T1200 125 V150 H0z" fill="#f6f7f2"/>
+    <use href="#house" x="20" y="60"/><use href="#tree" x="110" y="128"/><use href="#house" x="150" y="55" style="filter:hue-rotate(60deg)"/><use href="#tree" x="240" y="128"/><use href="#tree" x="265" y="124"/>
+    <use href="#house" x="300" y="60"/><use href="#house" x="400" y="50" style="filter:hue-rotate(160deg)"/><use href="#tree" x="490" y="128"/>
+    <g transform="translate(540 50)"><path d="M0 70 V20 L20 0 L40 20 V70z" fill="#d8d5cc"/><path d="M12 70 V38 H28 V70z" fill="#4a3a30"/><rect x="16" y="22" width="8" height="12" fill="#ffd681"/><path d="M20 0 V-20" stroke="#8a7f70" stroke-width="2"/><path d="M14 -14 H26" stroke="#8a7f70" stroke-width="2"/></g>
+    <use href="#house" x="600" y="55" style="filter:hue-rotate(90deg)"/><use href="#tree" x="690" y="128"/><use href="#house" x="730" y="60"/><use href="#tree" x="820" y="126"/><use href="#tree" x="845" y="130"/>
+    <use href="#house" x="880" y="52" style="filter:hue-rotate(200deg)"/><use href="#house" x="980" y="60"/><use href="#tree" x="1070" y="128"/><use href="#house" x="1100" y="55" style="filter:hue-rotate(40deg)"/>
+  </svg>
+  <div class="snow" id="snow"></div>
+  <div class="kicker">Vienna · Salzburg · Munich</div>
+  <h1>Euro Christmas 2026</h1>
+  <div class="dates">DECEMBER 17 – 23</div>
+  <div class="count" id="count"></div>
+</header>
+
+<main>
+  <section id="lock">
+    <h2>Unlock the trip guide</h2>
+    <p class="sub">Six travelers · three countries · nine Christmas markets</p>
+    <form id="form">
+      <label for="pw" class="sr">Trip password</label>
+      <input id="pw" type="password" required autocomplete="current-password" placeholder="password" aria-label="Trip password">
+      <button>Unlock</button>
+    </form>
+    <p id="error" role="alert"></p>
+  </section>
+
+  <div id="app" hidden>
+    <nav id="nav" aria-label="Days"></nav>
+    <div id="page"></div>
+    <button id="logout">Lock guide</button>
+  </div>
+</main>
+<footer>Made for Christmas adventures <span class="spark">✦</span> Vienna • Salzburg • Munich</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const link=(label,url,cls)=>{const a=el('a',cls,label);a.href=url;if(!url.startsWith('tel:')){a.target='_blank';a.rel='noopener noreferrer'}return a};
+const gmaps=dest=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)+'&travelmode=walking';
+const amaps=dest=>'https://maps.apple.com/?daddr='+encodeURIComponent(dest)+'&dirflg=w';
+let data;
+
+/* ---------- snow + countdown ---------- */
+(()=>{const s=$('snow');for(let i=0;i<34;i++){const f=el('span','flake','❄');f.style.left=(i*3.1%100)+'%';f.style.animationDuration=(6+i%9)+'s';f.style.animationDelay=-(i*0.7)+'s';f.style.fontSize=(8+i%12)+'px';s.append(f)}})();
+(()=>{const c=$('count'),start=new Date('2026-12-17T00:00:00-05:00'),end=new Date('2026-12-24T00:00:00+01:00'),now=new Date();
+if(now<start){const d=Math.ceil((start-now)/864e5);c.textContent=d===1?'Tomorrow! 🎄':d+' days until lift-off 🎄'}
+else if(now<end)c.textContent='Frohe Weihnachten — you are on the trip! 🎄';else c.textContent='What a trip. Frohe Weihnachten! 🎄'})();
+
+/* ---------- unlock ---------- */
+$('form').onsubmit=async e=>{e.preventDefault();const err=$('error');err.textContent='Unlocking…';
+try{const r=await fetch('trip.enc',{cache:'no-store'});if(!r.ok)throw Error('no data');
+const b=Uint8Array.from(atob((await r.text()).trim()),c=>c.charCodeAt(0));
+const base=await crypto.subtle.importKey('raw',new TextEncoder().encode($('pw').value),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+data=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28))));
+err.textContent='';$('pw').value='';$('lock').hidden=true;$('app').hidden=false;buildNav();show(location.hash.slice(1)||todayId())}
+catch(x){err.textContent='Wrong password, or the guide could not be loaded.'}};
+$('logout').onclick=()=>location.reload();
+window.onhashchange=()=>{if(data)show(location.hash.slice(1))};
+
+function todayId(){const d=new Date();if(d.getMonth()!==11||d.getFullYear()!==2026)return data.days[0].id;const id=String(d.getDate());return data.days.some(x=>x.id===id)?id:(d.getDate()<17?'17':'23')}
+
+/* ---------- nav ---------- */
+function buildNav(){const n=$('nav');n.replaceChildren();const t=todayId();
+for(const d of data.days){const b=el('button');b.append(el('b',null,d.date.replace('Dec ','')),el('small',null,d.dow+' · '+d.city.split(' ')[0]));b.dataset.id=d.id;if(d.id===t&&new Date().getFullYear()===2026&&new Date().getMonth()===11)b.classList.add('today');b.onclick=()=>location.hash=d.id;n.append(b)}
+for(const [id,lab,sub] of [['bookings','🎟','Codes'],['guide','🧭','On the go'],['essentials','🎒','Essentials']]){const b=el('button');b.append(el('b',null,lab),el('small',null,sub));b.dataset.id=id;b.onclick=()=>location.hash=id;n.append(b)}}
+function mark(id){for(const b of $('nav').children)b.classList.toggle('on',b.dataset.id===id)}
+
+/* ---------- pages ---------- */
+function show(id){const p=$('page');p.replaceChildren();window.scrollTo({top:$('nav').offsetTop-4,behavior:'smooth'});
+if(id==='bookings')return mark(id),bookings(p);if(id==='guide')return mark(id),guide(p);if(id==='essentials')return mark(id),essentials(p);
+const d=data.days.find(x=>x.id===id)||data.days[0];mark(d.id);
+const h=el('div','dayhead');h.dataset.emoji=d.emoji||'🎄';h.append(el('div','kicker',d.dow+' · '+d.date+' · '+d.city),el('h2',null,d.title),el('p',null,d.intro));p.append(h);
+const w=el('div','wx','Loading forecast…');p.append(w);weather(d,w);
+if(d.groups){for(const g of d.groups){p.append(el('div','group',g.name));for(const s of g.stops)p.append(stop(s))}}else for(const s of d.stops)p.append(stop(s));
+if(d.tips&&d.tips.length){const t=el('div','tips');t.append(el('h3',null,'Good to know'));const u=el('ul');for(const x of d.tips)u.append(el('li',null,x));t.append(u);p.append(t)}}
+
+function stop(s){const a=el('article','stop'+(s.tag?' '+s.tag:''));
+if(s.tag)a.append(el('span','tag '+s.tag,s.tag==='verify'?'check':s.tag));
+a.append(el('div','t',s.t),el('h3',null,s.n));if(s.d)a.append(el('p',null,s.d));
+if(s.look&&s.look.length){const l=el('div','look');l.append(el('b',null,'Look for'));const u=el('ul');for(const x of s.look)u.append(el('li',null,x));l.append(u);a.append(l)}
+const L=el('div','links');if(s.nav){L.append(link('Navigate to',gmaps(s.nav),'navto'),link('',amaps(s.nav),'apple'));L.lastChild.textContent='Apple Maps';L.lastChild.title='Open in Apple Maps'}
+for(const [lab,url] of (s.links||[]))L.append(link(lab,url));if(L.children.length)a.append(L);return a}
+
+async function weather(d,w){const date='2026-12-'+d.id,k='wx-'+d.city+date;let x;
+try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+d.lat+'&longitude='+d.lon+'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,sunrise,sunset&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code&temperature_unit=fahrenheit&timezone='+encodeURIComponent(d.tz||'auto')+'&start_date='+date+'&end_date='+date);x=await r.json();if(!x.daily)throw 0;localStorage.setItem(k,JSON.stringify({x,u:Date.now()}))}catch(e){}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(k))}catch(e){}
+if(!saved){w.textContent='Forecast not available for this date yet (opens about 2 weeks out).';return}x=saved.x;
+const ico=c=>c<=1?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌦️':c<=86?'🌨️':'⛈️';
+w.replaceChildren(el('b',null,Math.round(x.daily.temperature_2m_max[0])+'° / '+Math.round(x.daily.temperature_2m_min[0])+'°F'),el('span',null,x.daily.precipitation_probability_max[0]+'% rain/snow · snow '+(x.daily.snowfall_sum[0]||0)+' in · sunset '+x.daily.sunset[0].slice(11)));
+const hrs=el('div','hrs');for(const i of [8,10,12,14,16,18,20,22]){const h=el('div');h.innerHTML='<div>'+x.hourly.time[i].slice(11,13)+':00</div><div style="font-size:18px">'+ico(x.hourly.weather_code[i])+'</div><div><b>'+Math.round(x.hourly.temperature_2m[i])+'°</b></div><div>feels '+Math.round(x.hourly.apparent_temperature[i])+'°</div><div>'+x.hourly.precipitation_probability[i]+'%</div>';hrs.append(h)}
+w.append(hrs,el('small',null,'Open-Meteo · updated '+new Date(saved.u).toLocaleString()))}
+
+function bookings(p){const h=el('div','pagehead');h.append(el('h2',null,'Confirmation codes'),el('div',null,'Tap Copy, then paste at check-in. Train codes are not tickets: carry the PDFs.'));p.append(h);
+for(const [name,code] of data.confirmations){const c=el('div','conf');const l=el('div');l.append(el('small',null,name),el('code',null,code));const b=el('button',null,'Copy');b.onclick=()=>{navigator.clipboard.writeText(code);b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)};c.append(l,b);p.append(c)}}
+
+function guide(p){const h=el('div','pagehead');h.append(el('h2',null,'On the go'),el('div',null,'Transit, taxis, pharmacies, emergencies, and what the words on the stalls mean.'));p.append(h);
+const cols=el('div','cols');for(const city in data.resources){const b=el('div','box');b.append(el('h3',null,city));const L=el('div','links');for(const [lab,url] of data.resources[city])L.append(link(lab,url));b.append(L);cols.append(b)}p.append(cols);
+const ph=el('div','box');ph.style.marginTop='12px';ph.append(el('h3',null,'Market menu & phrases'));const dl=el('dl');for(const [k,v] of data.phrases)dl.append(el('dt',null,k),el('dd',null,v));ph.append(dl);p.append(ph);
+const hot=el('div','box');hot.style.marginTop='12px';hot.append(el('h3',null,'Hotels'));const L=el('div','links');
+for(const [n,a] of data.hotels)L.append(link('Navigate to '+n,gmaps(a),'navto'));hot.append(L);p.append(hot)}
+
+function essentials(p){const h=el('div','pagehead');h.append(el('h2',null,'Essentials'),el('div',null,'Documents, money, power and the fine print.'));p.append(h);
+const b=el('div','box');const u=el('ul');for(const x of data.essentials)u.append(el('li',null,x));b.append(u);p.append(b);
+const t=el('div','tips');t.append(el('h3',null,'Travelers'));t.append(el('p',null,data.travelers.join(' · ')));p.append(t)}
+</script>
+</html>
